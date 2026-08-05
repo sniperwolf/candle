@@ -23,6 +23,7 @@
 #include <cassert>
 #include <cstring>
 #include "moe_utils.cuh"
+#include "wmma_sm61_stub.cuh"
 using namespace nvcuda::wmma;
 
 namespace vllm_rs {
