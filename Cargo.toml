@@ -57,7 +57,16 @@ cudarc = { version = "0.19.8", features = [
     "f16",
     "f8",
     "cuda-version-from-build-system",
-    "dynamic-linking",
+    # Faro carry patch. `dynamic-linking` makes cudarc emit
+    # `cargo:rustc-link-lib=dylib=` for cuda/cublas/cublasLt/curand (its
+    # build.rs gates the whole block on that one feature), which puts
+    # nvcuda.dll and three redistributables in the IMPORT TABLE — resolved
+    # by the loader before main, so a CUDA build refuses to start on any
+    # machine without an NVIDIA driver. `fallback-dynamic-loading` is
+    # cudarc's own default and resolves the same symbols via dlopen on
+    # first use, which is a return value we can handle instead of a
+    # process that never starts.
+    "fallback-dynamic-loading",
 ], default-features = false }
 fancy-regex = "0.18.0"
 gemm = { version = "0.19.0", features = ["wasm-simd128-enable"] }
